@@ -124,10 +124,10 @@ export const aboutConfig: AboutConfig = {
   youtube: {
     sectionTitle: "KIBO ON YOUTUBE",
     channelName: "Kibo Electronics",
-    channelHandle: "Channel UCiNWF73EP6k4eNPM72RBIgw",
+    channelHandle: "Shadid Al Akib",
     channelUrl: "https://www.youtube.com/channel/UCiNWF73EP6k4eNPM72RBIgw",
     uploadsPlaylistId: "UUiNWF73EP6k4eNPM72RBIgw",
-    fallbackVideoId: "",
+    fallbackVideoId: "_9rV5eBuj7I",
     caption:
       "Hardware build logs, PCB design walkthroughs, robotics demos, and embedded systems experiments.",
   },
@@ -407,7 +407,7 @@ export const storeConfig: StoreConfig = {
       price: "C++ · Hardware",
       description:
         "Open-source portable handheld console featuring custom hardware design files, firmware source code, and documentation.",
-      image: "/images/kibo-logo.jpg",
+      image: "/images/repos/kiboy-lite.jpg",
       githubUrl: "https://github.com/KiboTheNeko/KiboyLite",
       repoLabel: "KiboTheNeko/KiboyLite",
     },
@@ -416,7 +416,7 @@ export const storeConfig: StoreConfig = {
       price: "C++ · ESP32",
       description:
         "Educational IoT & embedded systems kit on ESP32 integrating temperature, humidity, distance, and motion sensors.",
-      image: "/images/img-1.jpg",
+      image: "/images/repos/esp32-trainer-kit.png",
       githubUrl: "https://github.com/KiboTheNeko/esp32-trainer-kit",
       repoLabel: "KiboTheNeko/esp32-trainer-kit",
     },
@@ -425,7 +425,7 @@ export const storeConfig: StoreConfig = {
       price: "Python · 3D/CAD",
       description:
         "Fusion 360-style 3D viewer and editor for robot URDF files — automatically patches broken joint/link exports cleanly.",
-      image: "/images/img-5.jpg",
+      image: "/images/repos/urdf-studio.png",
       githubUrl: "https://github.com/KiboTheNeko/URDF-Studio",
       repoLabel: "KiboTheNeko/URDF-Studio",
     },
@@ -434,7 +434,7 @@ export const storeConfig: StoreConfig = {
       price: "ROS 2 · Python",
       description:
         "Autonomous 2D LiDAR SLAM, frontier exploration, and Nav2 path-finding stack on ROS 2 Jazzy & Gazebo Harmonic.",
-      image: "/images/img-6.jpg",
+      image: "/images/repos/turtlebot3-slam.png",
       githubUrl: "https://github.com/KiboTheNeko/turtlebot3-2d-lidar-slam-navigation",
       repoLabel: "KiboTheNeko/turtlebot3-2d-lidar-slam-navigation",
     },
@@ -443,7 +443,7 @@ export const storeConfig: StoreConfig = {
       price: "C++ · WiFi UDP",
       description:
         "Wireless joystick/mouse using ESP8266 Time-Division Multiplexing to read 2-axis analog input on 1 ADC pin at 100Hz.",
-      image: "/images/img-7.jpg",
+      image: "/images/repos/esp8266-joystick.jpg",
       githubUrl: "https://github.com/KiboTheNeko/esp8266-joystick",
       repoLabel: "KiboTheNeko/esp8266-joystick",
     },
@@ -452,7 +452,7 @@ export const storeConfig: StoreConfig = {
       price: "Arduino · IoT",
       description:
         "Closed-loop Arduino plant watering and automated soil-monitoring hardware platform.",
-      image: "/images/img-9.jpg",
+      image: "/images/repos/arduino-gardening.jpg",
       githubUrl: "https://github.com/KiboTheNeko/Arduino-Automated-Gardening-System",
       repoLabel: "KiboTheNeko/Arduino-Automated-Gardening-System",
     },

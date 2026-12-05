@@ -89,6 +89,38 @@ export default {
       return new Response(null, { status: 204, headers: corsHeaders });
     }
 
+    const url = new URL(request.url);
+
+    // Lightweight endpoint to return the channel's latest uploaded YouTube video ID
+    if (request.method === 'GET' && url.pathname === '/youtube-latest') {
+      try {
+        const feedRes = await fetch(
+          'https://www.youtube.com/feeds/videos.xml?channel_id=UCiNWF73EP6k4eNPM72RBIgw',
+          { cf: { cacheTtl: 900, cacheEverything: true } } as RequestInit
+        );
+        if (!feedRes.ok) {
+          return jsonResponse({ error: `Feed HTTP ${feedRes.status}` }, 502, corsHeaders);
+        }
+        const xml = await feedRes.text();
+        const videoMatch = xml.match(/<yt:videoId>([^<]+)<\/yt:videoId>/);
+        const titleMatch = xml.match(/<entry>[\s\S]*?<title>([^<]+)<\/title>/);
+        return jsonResponse(
+          {
+            videoId: videoMatch?.[1] ?? null,
+            title: titleMatch?.[1] ?? null,
+          },
+          200,
+          corsHeaders
+        );
+      } catch (err) {
+        return jsonResponse(
+          { error: err instanceof Error ? err.message : 'Failed to fetch YouTube feed' },
+          502,
+          corsHeaders
+        );
+      }
+    }
+
     // Reject non-POST requests
     if (request.method !== 'POST') {
       return jsonResponse({ error: 'Method not allowed' }, 405, corsHeaders);

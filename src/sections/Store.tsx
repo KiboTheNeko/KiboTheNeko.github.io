@@ -1,6 +1,48 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { storeConfig } from '../config';
+
+function RepoImage({ src, alt }: { src: string; alt: string }) {
+  const [errored, setErrored] = useState(false);
+
+  if (!src || errored) {
+    return (
+      <div
+        className="w-full h-full flex flex-col items-center justify-center p-4 text-center"
+        style={{
+          background: 'linear-gradient(135deg, rgba(212, 165, 116, 0.08), rgba(168, 85, 247, 0.08))',
+        }}
+      >
+        <span
+          style={{
+            fontFamily: "'GeistMono', 'Fira Code', monospace",
+            fontSize: 11,
+            color: 'rgba(255, 255, 255, 0.45)',
+          }}
+        >
+          Add image at public{src}
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      onError={() => setErrored(true)}
+      style={{
+        width: '100%',
+        height: '100%',
+        objectFit: 'contain',
+        padding: 8,
+        transition: 'transform 0.5s ease',
+      }}
+      className="hover:scale-[1.03]"
+      loading="lazy"
+    />
+  );
+}
 
 function GitHubSmallIcon() {
   return (
@@ -122,29 +164,13 @@ export default function Store() {
                 {/* Product image */}
                 <div
                   style={{
-                    aspectRatio: '4/3',
-                    background: '#0f0f0f',
+                    aspectRatio: '16/10',
+                    background: '#0b0a10',
                     overflow: 'hidden',
+                    borderBottom: '1px solid rgba(255, 255, 255, 0.05)',
                   }}
                 >
-                  <img
-                    src={product.image}
-                    alt={product.title}
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                      filter: 'grayscale(100%)',
-                      transition: 'filter 0.5s ease',
-                    }}
-                    onMouseEnter={(e) => {
-                      (e.target as HTMLImageElement).style.filter = 'grayscale(0%)';
-                    }}
-                    onMouseLeave={(e) => {
-                      (e.target as HTMLImageElement).style.filter = 'grayscale(100%)';
-                    }}
-                    loading="lazy"
-                  />
+                  <RepoImage src={product.image} alt={product.title} />
                 </div>
 
                 {/* Product info */}

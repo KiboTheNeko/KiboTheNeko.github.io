@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { aboutConfig } from '../config';
+import { aboutConfig, chatbotConfig } from '../config';
 
 function YouTubePlayIcon() {
   return (
@@ -24,6 +24,9 @@ export default function AboutMe() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const leftRef = useRef<HTMLDivElement>(null);
   const rightRef = useRef<HTMLDivElement>(null);
+  const { youtube } = aboutConfig;
+  const [latestVideoId, setLatestVideoId] = useState<string>(youtube.fallbackVideoId.trim());
+  const [latestTitle, setLatestTitle] = useState<string | null>(null);
 
   useEffect(() => {
     gsap.set([leftRef.current, rightRef.current], { opacity: 0, y: 30 });
@@ -45,16 +48,27 @@ export default function AboutMe() {
     return () => observer.disconnect();
   }, []);
 
-  const { youtube } = aboutConfig;
-  const trimmedPlaylistId = youtube.uploadsPlaylistId.trim();
-  const trimmedFallbackId = youtube.fallbackVideoId.trim();
+  // Automatically fetch the newest upload ID from the Worker's /youtube-latest RSS endpoint
+  useEffect(() => {
+    const workerBase = chatbotConfig.apiEndpoint.replace(/\/+$/, '');
+    if (!workerBase.startsWith('http')) return;
 
-  // Autoplay latest upload from the channel's UU... playlist (or fallback single video).
-  // Browsers require mute=1 for reliable autoplay on initial page load.
-  const embedSrc = trimmedPlaylistId
-    ? `https://www.youtube.com/embed?listType=playlist&list=${encodeURIComponent(trimmedPlaylistId)}&autoplay=1&mute=1&playsinline=1&rel=0`
-    : trimmedFallbackId
-      ? `https://www.youtube.com/embed/${encodeURIComponent(trimmedFallbackId)}?autoplay=1&mute=1&playsinline=1&rel=0`
+    fetch(`${workerBase}/youtube-latest`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { videoId?: string | null; title?: string | null } | null) => {
+        if (data?.videoId) setLatestVideoId(data.videoId);
+        if (data?.title) setLatestTitle(data.title);
+      })
+      .catch(() => {
+        // Keep fallbackVideoId if feed fetch fails
+      });
+  }, []);
+
+  // Direct video embed works reliably across browsers (unlike listType=playlist on UU... playlists)
+  const embedSrc = latestVideoId
+    ? `https://www.youtube.com/embed/${encodeURIComponent(latestVideoId)}?autoplay=1&mute=1&playsinline=1&rel=0`
+    : youtube.uploadsPlaylistId.trim()
+      ? `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(youtube.uploadsPlaylistId.trim())}&autoplay=1&mute=1&playsinline=1&rel=0`
       : null;
 
   return (
@@ -228,48 +242,14 @@ export default function AboutMe() {
                 {embedSrc ? (
                   <iframe
                     src={embedSrc}
-                    title={`${youtube.channelName} Latest Video`}
+                    title={latestTitle || `${youtube.channelName} Latest Video`}
                     className="w-full h-full border-0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
                     allowFullScreen
                   />
                 ) : (
                   <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center">
-                    <div
-                      className="w-14 h-14 rounded-full flex items-center justify-center mb-4"
-                      style={{
-                        background: 'rgba(212, 165, 116, 0.12)',
-                        border: '1px solid rgba(212, 165, 116, 0.35)',
-                        color: '#d4a574',
-                      }}
-                    >
-                      <YouTubePlayIcon />
-                    </div>
-                    <div
-                      style={{
-                        fontFamily: "'GeistMono', 'Fira Code', monospace",
-                        fontSize: 14,
-                        color: '#ffffff',
-                        marginBottom: 8,
-                      }}
-                    >
-                      YouTube Latest Video Autoplay Ready
-                    </div>
-                    <p
-                      style={{
-                        fontFamily: "'Inter', sans-serif",
-                        fontSize: 13,
-                        lineHeight: 1.6,
-                        color: 'rgba(255, 255, 255, 0.55)',
-                        maxWidth: 400,
-                        margin: '0 0 18px 0',
-                      }}
-                    >
-                      Set <code className="text-[#d4a574]">aboutConfig.youtube.uploadsPlaylistId</code>{' '}
-                      (your <code className="text-[#d4a574]">UU...</code> channel uploads ID) in{' '}
-                      <code className="text-white/80">src/config.ts</code> to automatically play your
-                      newest YouTube video here.
-                    </p>
                     <a
                       href={youtube.channelUrl}
                       target="_blank"
@@ -288,15 +268,30 @@ export default function AboutMe() {
 
               {/* Caption Footer */}
               <div
-                className="px-5 py-3.5"
+                className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-2"
                 style={{
                   borderTop: '1px solid rgba(255, 255, 255, 0.06)',
                   fontFamily: "'Inter', sans-serif",
                   fontSize: 13,
-                  color: 'rgba(255, 255, 255, 0.55)',
+                  color: 'rgba(255, 255, 255, 0.6)',
                 }}
               >
-                {youtube.caption}
+                <span>{latestTitle || youtube.caption}</span>
+                {latestVideoId && (
+                  <a
+                    href={`https://www.youtube.com/watch?v=${encodeURIComponent(latestVideoId)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      fontFamily: "'GeistMono', 'Fira Code', monospace",
+                      fontSize: 11,
+                      color: '#d4a574',
+                      textDecoration: 'none',
+                    }}
+                  >
+                    Watch on YouTube ↗
+                  </a>
+                )}
               </div>
             </div>
           </div>
