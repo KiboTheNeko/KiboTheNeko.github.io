@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 409 409" role="img" aria-labelledby="title">
+  <title id="title">Glowing purple circuit cat</title>
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="409" height="409" fill="#050208"/>
+  <g fill="none" stroke="#c65cff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+    <!-- Cat outline -->
+    <path d="M62 157 L79 157 L79 46 Q79 29 94 41 L153 96 Q158 100 165 97 Q216 77 267 97 Q275 100 280 95 L337 42 Q353 29 355 47 L355 157 Q372 190 372 218 C372 287 313 340 236 342 L172 342 C107 340 61 291 61 219 Q61 187 79 157"/>
+    <!-- Left circuit trace -->
+    <path d="M137 153 L147 198 L187 236 L187 281 L164 302 L164 341"/>
+    <circle cx="137" cy="152" r="11"/>
+    <!-- Center circuit trace -->
+    <path d="M217 173 L217 291 L194 314 L194 342"/>
+    <circle cx="217" cy="173" r="11"/>
+    <!-- Right circuit trace -->
+    <path d="M311 219 L254 266 L254 303 L223 332 L223 342"/>
+    <circle cx="311" cy="219" r="11"/>
+  </g>
+  <!-- Crisp inner stroke over the glow -->
+  <g fill="none" stroke="#d887ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M62 157 L79 157 L79 46 Q79 29 94 41 L153 96 Q158 100 165 97 Q216 77 267 97 Q275 100 280 95 L337 42 Q353 29 355 47 L355 157 Q372 190 372 218 C372 287 313 340 236 342 L172 342 C107 340 61 291 61 219 Q61 187 79 157"/>
+    <path d="M137 153 L147 198 L187 236 L187 281 L164 302 L164 341"/>
+    <circle cx="137" cy="152" r="11"/>
+    <path d="M217 173 L217 291 L194 314 L194 342"/>
+    <circle cx="217" cy="173" r="11"/>
+    <path d="M311 219 L254 266 L254 303 L223 332 L223 342"/>
+    <circle cx="311" cy="219" r="11"/>
+  </g>
+</svg>
