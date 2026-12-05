@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { chatbotConfig } from '../config';
-import { retrieveRelevantContext, type KnowledgeChunk } from '../data/nekoKnowledge';
 
 type NekoPose =
   | 'idle'
@@ -35,16 +34,18 @@ interface ChatMessage {
   id: string;
   role: 'user' | 'assistant';
   content: string;
-  sources?: string[];
-  mode?: 'llm' | 'local-rag' | 'error';
+  isError?: boolean;
 }
+
+const WORKER_URL = chatbotConfig.apiEndpoint;
 
 export default function NekoChatbot() {
   const [isOpen, setIsOpen] = useState(false);
   const [pose, setPose] = useState<NekoPose>('wave');
-  const [statusText, setStatusText] = useState('Ready to help');
+  const [statusText, setStatusText] = useState('Workers AI Ready');
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [errorBanner, setErrorBanner] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: 'greeting',
@@ -56,21 +57,11 @@ export default function NekoChatbot() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const sleepTimerRef = useRef<number | null>(null);
 
-  // Clear any legacy client-stored API settings so no secret ever persists in localStorage
-  useEffect(() => {
-    try {
-      localStorage.removeItem('kibo_neko_ai_settings_v1');
-      localStorage.removeItem('kibo_neko_ai_settings_v2');
-    } catch {
-      // ignore
-    }
-  }, []);
-
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isOpen]);
 
-  // Switch to sleep pose after 35s of inactivity when not loading
+  // Switch to sleep pose after 35s of inactivity when idle
   useEffect(() => {
     if (sleepTimerRef.current) window.clearTimeout(sleepTimerRef.current);
     if (!isLoading) {
@@ -90,9 +81,6 @@ export default function NekoChatbot() {
     setStatusText('How can I help you?');
   };
 
-  const buildRagContextBlock = (chunks: KnowledgeChunk[]) =>
-    chunks.map((c) => `[${c.category}: ${c.title}]\n${c.content}`).join('\n\n');
-
   const sendMessage = async (textToSend?: string) => {
     const query = (textToSend ?? input).trim();
     if (!query || isLoading) return;
@@ -106,78 +94,63 @@ export default function NekoChatbot() {
     const nextHistory = [...messages, userMsg];
     setMessages(nextHistory);
     if (!textToSend) setInput('');
+    setErrorBanner(null);
     setIsLoading(true);
-    setPose('hologram');
-    setStatusText('Searching RAG knowledge...');
+    setPose('globe');
+    setStatusText('Thinking...');
 
-    const retrieved = retrieveRelevantContext(query, 4);
-    const contextBlock = buildRagContextBlock(retrieved);
-    const sourceTitles = retrieved.map((c) => c.title);
+    // Send conversation messages (excluding initial static greeting and any error bubbles)
+    const payloadMessages = nextHistory
+      .filter((m) => m.id !== 'greeting' && !m.isError)
+      .slice(-6)
+      .map((m) => ({
+        role: m.role,
+        content: m.content.slice(0, 1000),
+      }));
 
     try {
-      setPose('globe');
-      setStatusText('Thinking...');
-
-      const systemMessage = `${chatbotConfig.systemPrompt}\n\n--- RETRIEVED KNOWLEDGE BASE CONTEXT ---\n${contextBlock}`;
-      const apiMessages = [
-        { role: 'system', content: systemMessage },
-        ...nextHistory
-          .filter((m) => m.id !== 'greeting')
-          .slice(-8)
-          .map((m) => ({ role: m.role, content: m.content })),
-      ];
-
-      const res = await fetch(chatbotConfig.apiEndpoint, {
+      const res = await fetch(WORKER_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          model: chatbotConfig.model,
-          messages: apiMessages,
-        }),
+        body: JSON.stringify({ messages: payloadMessages }),
       });
 
+      const data = (await res.json().catch(() => ({}))) as { reply?: string; error?: string };
+
       if (!res.ok) {
-        const errBody = await res.text();
-        throw new Error(`HTTP ${res.status}: ${errBody.slice(0, 180)}`);
+        throw new Error(data.error || `Request failed with HTTP ${res.status}`);
       }
 
-      const data = await res.json();
-      const reply =
-        data?.choices?.[0]?.message?.content?.trim() ||
-        'I received an empty response from the assistant.';
+      const replyText =
+        typeof data.reply === 'string' && data.reply.trim().length > 0
+          ? data.reply.trim()
+          : 'I received an empty response. Please try asking again.';
 
       setMessages((prev) => [
         ...prev,
         {
           id: `${Date.now()}-a`,
           role: 'assistant',
-          content: reply,
-          sources: sourceTitles,
-          mode: 'llm',
+          content: replyText,
         },
       ]);
 
       setPose(/contact|thank|hire|email|bye/i.test(query) ? 'heart' : 'happy');
-      setStatusText('Ready to help');
-    } catch {
-      // Graceful Local RAG fallback if upstream/proxy is unavailable
-      const summary = retrieved
-        .slice(0, 3)
-        .map((c) => `• ${c.title}: ${c.content}`)
-        .join('\n\n');
-
+      setStatusText('Workers AI Ready');
+    } catch (err) {
+      const errMsg = err instanceof Error ? err.message : 'Unable to reach AI assistant.';
+      setErrorBanner(errMsg);
       setMessages((prev) => [
         ...prev,
         {
-          id: `${Date.now()}-rag`,
+          id: `${Date.now()}-err`,
           role: 'assistant',
-          content: `Here is what I found in Akib's knowledge base:\n\n${summary}`,
-          sources: sourceTitles,
-          mode: 'local-rag',
+          content: `Sorry, I couldn't connect right now (${errMsg}). Please try again in a moment.`,
+          isError: true,
         },
       ]);
-      setPose('happy');
-      setStatusText('Knowledge Base RAG');
+      setPose('surprised');
+      setStatusText('Connection error');
     } finally {
       setIsLoading(false);
     }
@@ -227,11 +200,11 @@ export default function NekoChatbot() {
                   <span
                     className="text-[10px] font-mono px-1.5 py-0.5 rounded"
                     style={{
-                      background: 'rgba(34, 197, 94, 0.15)',
-                      color: '#4ade80',
+                      background: 'rgba(56, 189, 248, 0.15)',
+                      color: '#38bdf8',
                     }}
                   >
-                    RAG AI
+                    Workers AI
                   </span>
                 </div>
                 <div className="font-mono text-[11px] text-cyan-300/80 truncate">{statusText}</div>
@@ -241,13 +214,15 @@ export default function NekoChatbot() {
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
+                disabled={isLoading}
                 onClick={() => {
                   setMessages([{ id: 'greeting', role: 'assistant', content: chatbotConfig.greeting }]);
+                  setErrorBanner(null);
                   setPose('wave');
                   setStatusText('Chat cleared');
                 }}
                 title="Clear chat"
-                className="px-2 py-1.5 rounded-lg text-xs font-mono bg-white/5 hover:bg-white/10 text-gray-300 transition-colors"
+                className="px-2 py-1.5 rounded-lg text-xs font-mono bg-white/5 hover:bg-white/10 disabled:opacity-40 text-gray-300 transition-colors"
               >
                 ↺
               </button>
@@ -262,6 +237,19 @@ export default function NekoChatbot() {
             </div>
           </div>
 
+          {errorBanner && (
+            <div className="px-4 py-2 bg-red-950/70 border-b border-red-500/30 text-[11px] font-mono text-red-200 flex items-center justify-between gap-2">
+              <span className="truncate">{errorBanner}</span>
+              <button
+                type="button"
+                onClick={() => setErrorBanner(null)}
+                className="text-red-300 hover:text-white shrink-0"
+              >
+                ✕
+              </button>
+            </div>
+          )}
+
           {/* Messages */}
           <div className="flex-1 overflow-y-auto p-4 space-y-3">
             {messages.map((msg) => (
@@ -275,25 +263,13 @@ export default function NekoChatbot() {
                   className={`max-w-[85%] rounded-xl px-3.5 py-2.5 text-[13px] leading-relaxed whitespace-pre-wrap ${
                     msg.role === 'user'
                       ? 'bg-purple-600 text-white font-sans'
-                      : msg.mode === 'error'
+                      : msg.isError
                         ? 'bg-red-950/60 border border-red-500/40 text-red-200 font-sans'
                         : 'bg-[#161224] border border-white/10 text-gray-200 font-sans'
                   }`}
                 >
                   {msg.content}
                 </div>
-                {msg.sources && msg.sources.length > 0 && (
-                  <div className="flex flex-wrap gap-1 mt-1.5 max-w-[88%]">
-                    {msg.sources.map((src) => (
-                      <span
-                        key={src}
-                        className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-cyan-950/50 border border-cyan-500/25 text-cyan-300/80"
-                      >
-                        RAG: {src}
-                      </span>
-                    ))}
-                  </div>
-                )}
               </div>
             ))}
 
@@ -304,8 +280,9 @@ export default function NekoChatbot() {
                   <button
                     key={q}
                     type="button"
+                    disabled={isLoading}
                     onClick={() => sendMessage(q)}
-                    className="text-[11px] font-mono px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-purple-600/30 border border-white/10 hover:border-purple-400/50 text-gray-300 transition-colors text-left"
+                    className="text-[11px] font-mono px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-purple-600/30 border border-white/10 hover:border-purple-400/50 disabled:opacity-40 text-gray-300 transition-colors text-left"
                   >
                     {q}
                   </button>
@@ -316,7 +293,7 @@ export default function NekoChatbot() {
             {isLoading && (
               <div className="flex items-center gap-2 text-xs font-mono text-cyan-300/80">
                 <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
-                <span>{statusText}</span>
+                <span>Generating reply...</span>
               </div>
             )}
 
@@ -335,15 +312,16 @@ export default function NekoChatbot() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
+              disabled={isLoading}
               placeholder="Ask about Akib's projects & skills..."
-              className="flex-1 bg-[#181329] border border-white/10 rounded-xl px-3.5 py-2 text-xs font-sans text-white placeholder-gray-500 focus:outline-none focus:border-purple-400"
+              className="flex-1 bg-[#181329] border border-white/10 rounded-xl px-3.5 py-2 text-xs font-sans text-white placeholder-gray-500 focus:outline-none focus:border-purple-400 disabled:opacity-60"
             />
             <button
               type="submit"
               disabled={isLoading || !input.trim()}
               className="px-3.5 py-2 rounded-xl bg-[#d4a574] hover:opacity-90 disabled:opacity-40 text-[#050505] font-mono text-xs font-semibold transition-opacity"
             >
-              Send
+              {isLoading ? '...' : 'Send'}
             </button>
           </form>
         </div>

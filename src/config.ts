@@ -523,11 +523,10 @@ export interface ChatbotConfig {
 export const chatbotConfig: ChatbotConfig = {
   botName: "Neko AI",
   greeting: "How can I help you?",
-  // Calls the server-side /api/chat proxy so the OpenRouter API key stays strictly server-side (.env.local)
-  apiEndpoint: "/api/chat",
-  model: "google/gemma-4-26b-a4b-it:free",
-  systemPrompt:
-    "You are Neko AI, the friendly, knowledgeable engineering assistant on the personal portfolio of Shadid Al Akib (also known as Akib or Kibo), founder of Kibo Electronics. Akib is an Electrical and Electronic Engineer from Dhaka, Bangladesh who graduated with Distinction from BRAC University. Help visitors explore Akib's robotics builds (Industrial Surveillance Quadruped, Competitive Soccerbot, UAV VTOL Fixedwing, Drone Winch System), custom KiCad/Altium/Eagle PCBs (ESP32 Drone Body, Drone Camera Daughterboard, ESP32 Multi-Protocol Transmitter, RPi Cyberdeck PCBs, Diganta Micro-Satellite Payloads, Kiboy Console), Edge AI optimization research (ISVLSI 2026, IEEE RAAICON 2026), and CAD assemblies. Always ground answers in the retrieved RAG context below. Keep tone warm, enthusiastic, concise, and technically accurate. Never guess unverified metrics; if something is outside the provided context, suggest contacting Akib at shadidalakib1604@gmail.com.",
+  // Deployed Cloudflare Workers AI proxy (holds no secrets in frontend)
+  apiEndpoint: "https://portfolio-chat-proxy.kibotheneko.workers.dev",
+  model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  systemPrompt: "",
   suggestedQuestions: [
     "Tell me about Akib's projects",
     "What are Kibo's hardware & AI skills?",

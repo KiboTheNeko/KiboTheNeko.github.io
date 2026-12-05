@@ -1,8 +1,9 @@
 dist/
 node_modules/
+worker/node_modules/
+worker/.wrangler/
 .env
 .env.local
 .env.production
 .DS_Store
 *.log
-node_modules
