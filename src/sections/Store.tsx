@@ -197,7 +197,7 @@ export default function Store() {
                   href={product.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2"
+                  className="inline-flex items-center gap-2 shrink-0"
                   style={{
                     fontFamily: "'GeistMono', 'Fira Code', monospace",
                     fontSize: 11,
@@ -231,7 +231,7 @@ export default function Store() {
 
                 {product.repoLabel && (
                   <span
-                    className="truncate"
+                    className="truncate min-w-0"
                     style={{
                       fontFamily: "'GeistMono', 'Fira Code', monospace",
                       fontSize: 10,
@@ -245,6 +245,23 @@ export default function Store() {
               </div>
             </div>
           ))}
+        </div>
+
+        <div className="mt-12 text-center">
+          <a
+            href="https://github.com/KiboTheNeko?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nav-link inline-flex items-center gap-2"
+            style={{
+              color: '#d4a574',
+              borderBottom: '1px solid #d4a574',
+              paddingBottom: 4,
+            }}
+          >
+            <span>Browse All Public Repositories on GitHub</span>
+            <span>↗</span>
+          </a>
         </div>
       </div>
     </section>

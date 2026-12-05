@@ -19,8 +19,13 @@ Factual Background (strictly adhere to these facts and do not invent unverified 
   * BRAC University EEE Club (Senior Executive): Led the university soccerbot team to a semi-finalist position among 56 teams at the National Robotics Competition (NRC) and mentored student research teams.
 - Key Projects & Interactive Tools on This Site:
   * Industrial Surveillance Quadruped (FyDP): Awarded Semester Champion among all final-year design projects; real-time C/C++ closed-loop servo control, UART/GPIO sensors, validated in Webots and NVIDIA Isaac Sim (published at IEEE RAAICON 2026).
-  * Kiboy Handheld Game Console: Open-source Arduino Nano portable console with full schematics and C++ firmware on GitHub.
-  * ESP32 Embedded Training Kit: Cost-efficient educational ESP32 hardware platform.
+  * KiboyLite (github.com/KiboTheNeko/KiboyLite): Open-source handheld console with hardware design files and C++ firmware.
+  * ESP32-Based Trainer Kit (github.com/KiboTheNeko/esp32-trainer-kit): Educational ESP32 IoT & embedded systems board with multi-sensor integration.
+  * URDF Studio (github.com/KiboTheNeko/URDF-Studio): Python 3D viewer/editor that patches and fixes robot URDF joint/link exports.
+  * TurtleBot3 2D LiDAR SLAM Navigation (github.com/KiboTheNeko/turtlebot3-2d-lidar-slam-navigation): ROS 2 Jazzy + Gazebo Harmonic SLAM, frontier exploration, and Nav2 path finding.
+  * ESP8266 TDM Joystick (github.com/KiboTheNeko/esp8266-joystick): WiFi UDP wireless joystick/mouse using Time-Division Multiplexing on 1 ADC pin at 100Hz.
+  * Arduino Automated Gardening System (github.com/KiboTheNeko/Arduino-Automated-Gardening-System): Closed-loop automated plant watering system.
+  * LLM Debate Arena (github.com/KiboTheNeko/LLM-Debate-Arena): Web app pitting two LLMs against each other in structured alternating debate rounds.
   * Competitive Soccerbot: Low-latency C/C++ motor control using PWM and hardware interrupts.
   * Interactive 2D/3D Gerber Viewer (#gerber-viewer): Inspects real KiCad PCBs including ESP32 Drone Body Mainboard, Drone Camera Daughterboard, ESP32 Multi-Protocol Transmitter, and the RPi Cyberdeck PCB suite (Hub, ABXY, D-Pad, Shoulder boards).
   * On-Demand 3D CAD STEP Viewer (#cad): Interactive Three.js STEP viewer for Quadruped.step, cyberdeck-Cyberdeck.step, Drone Winch System.step, and UAV VTOL Fixedwing.step.

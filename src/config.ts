@@ -166,8 +166,8 @@ export const projectsConfig: ProjectsConfig = {
     {
       title: "Kiboy Handheld Game Console",
       description:
-        "Open-source Arduino Nano-based portable game console with full circuit schematics and C++ firmware published for accessible hardware learning.",
-      link: "https://github.com/KiboTheNeko",
+        "Open-source Arduino-based portable game console (KiboyLite) with hardware design files, C++ firmware, and documentation.",
+      link: "https://github.com/KiboTheNeko/KiboyLite",
       image: "/images/kibo-logo.jpg",
     },
     {
@@ -180,8 +180,8 @@ export const projectsConfig: ProjectsConfig = {
     {
       title: "ESP32 Embedded Training Kit",
       description:
-        "Cost-efficient ESP32-based embedded systems development and educational hardware board designed for hands-on microcontroller training.",
-      link: "https://github.com/KiboTheNeko",
+        "Cost-efficient ESP32-based IoT & embedded systems trainer kit with multi-sensor integration and educational firmware.",
+      link: "https://github.com/KiboTheNeko/esp32-trainer-kit",
       image: "/images/img-12.jpg",
     },
     {
@@ -397,64 +397,64 @@ export interface StoreConfig {
 }
 
 export const storeConfig: StoreConfig = {
-  sectionLabel: "HARDWARE & REPOS",
+  sectionLabel: "OPEN SOURCE & REPOSITORIES",
   headline: "Kits, PCBs & GitHub Repositories",
   subline:
-    "Open-source hardware kits, schematics, Gerbers, and firmware available directly via GitHub.",
+    "Explore my public hardware, embedded firmware, and robotics software repositories directly on GitHub.",
   products: [
     {
-      title: "Kiboy Handheld Game Console",
-      price: "Open Source",
+      title: "KiboyLite Handheld Console",
+      price: "C++ · Hardware",
       description:
-        "Arduino Nano-based portable game console with full circuit schematics, PCB files, and C++ game firmware.",
+        "Open-source portable handheld console featuring custom hardware design files, firmware source code, and documentation.",
       image: "/images/kibo-logo.jpg",
-      githubUrl: "https://github.com/KiboTheNeko",
-      repoLabel: "github.com/KiboTheNeko",
+      githubUrl: "https://github.com/KiboTheNeko/KiboyLite",
+      repoLabel: "KiboTheNeko/KiboyLite",
     },
     {
-      title: "ESP32 Embedded Training Kit",
-      price: "$24.99",
+      title: "ESP32-Based Trainer Kit",
+      price: "C++ · ESP32",
       description:
-        "Cost-efficient ESP32-based embedded systems training board with integrated peripherals and example firmware.",
+        "Educational IoT & embedded systems kit on ESP32 integrating temperature, humidity, distance, and motion sensors.",
       image: "/images/img-1.jpg",
-      githubUrl: "https://github.com/KiboTheNeko",
-      repoLabel: "github.com/KiboTheNeko",
+      githubUrl: "https://github.com/KiboTheNeko/esp32-trainer-kit",
+      repoLabel: "KiboTheNeko/esp32-trainer-kit",
     },
     {
-      title: "Kibo Cat Badge PCB Kit",
-      price: "$19.99",
+      title: "URDF Studio",
+      price: "Python · 3D/CAD",
       description:
-        "Custom neon purple PCB badge kit with capacitive touch sensors, RGB LEDs, and complete KiCad/Gerber files.",
+        "Fusion 360-style 3D viewer and editor for robot URDF files — automatically patches broken joint/link exports cleanly.",
       image: "/images/img-5.jpg",
-      githubUrl: "https://github.com/KiboTheNeko",
-      repoLabel: "github.com/KiboTheNeko",
+      githubUrl: "https://github.com/KiboTheNeko/URDF-Studio",
+      repoLabel: "KiboTheNeko/URDF-Studio",
     },
     {
-      title: "Quadruped Control Architecture",
-      price: "Open Source",
+      title: "TurtleBot3 2D LiDAR SLAM",
+      price: "ROS 2 · Python",
       description:
-        "Closed-loop C/C++ servo control firmware, inverse kinematics, and Webots/Isaac Sim validation code.",
+        "Autonomous 2D LiDAR SLAM, frontier exploration, and Nav2 path-finding stack on ROS 2 Jazzy & Gazebo Harmonic.",
       image: "/images/img-6.jpg",
-      githubUrl: "https://github.com/KiboTheNeko",
-      repoLabel: "github.com/KiboTheNeko",
+      githubUrl: "https://github.com/KiboTheNeko/turtlebot3-2d-lidar-slam-navigation",
+      repoLabel: "KiboTheNeko/turtlebot3-2d-lidar-slam-navigation",
     },
     {
-      title: "Competitive Soccerbot Platform",
-      price: "Open Source",
+      title: "ESP8266 TDM Joystick",
+      price: "C++ · WiFi UDP",
       description:
-        "Low-latency PWM & hardware-interrupt motor control firmware and chassis design files.",
+        "Wireless joystick/mouse using ESP8266 Time-Division Multiplexing to read 2-axis analog input on 1 ADC pin at 100Hz.",
       image: "/images/img-7.jpg",
-      githubUrl: "https://github.com/KiboTheNeko",
-      repoLabel: "github.com/KiboTheNeko",
+      githubUrl: "https://github.com/KiboTheNeko/esp8266-joystick",
+      repoLabel: "KiboTheNeko/esp8266-joystick",
     },
     {
-      title: "Edge AI Pruning & Quantization",
-      price: "Research",
+      title: "Automated Gardening System",
+      price: "Arduino · IoT",
       description:
-        "Hardware-aware PyTorch CNN compression framework for Raspberry Pi & Jetson Nano (ISVLSI 2026).",
+        "Closed-loop Arduino plant watering and automated soil-monitoring hardware platform.",
       image: "/images/img-9.jpg",
-      githubUrl: "https://github.com/KiboTheNeko",
-      repoLabel: "github.com/KiboTheNeko",
+      githubUrl: "https://github.com/KiboTheNeko/Arduino-Automated-Gardening-System",
+      repoLabel: "KiboTheNeko/Arduino-Automated-Gardening-System",
     },
   ],
 };
