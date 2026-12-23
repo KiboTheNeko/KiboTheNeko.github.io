@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shadid Al Akib | Robotics and Embedded Systems</title>
+<meta name="description" content="Portfolio of Shadid Al Akib, electrical and electronic engineer in Dhaka working on robotics, embedded systems and edge AI. Research, projects, open-source hardware and CAD.">
+<link rel="canonical" href="https://kibotheneko.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shadid Al Akib | Robotics and Embedded Systems">
+<meta property="og:description" content="Research, projects, open-source hardware and CAD.">
+<meta property="og:url" content="https://kibotheneko.github.io/">
+<meta property="og:image" content="https://kibotheneko.github.io/img/portrait.webp">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Shadid Al Akib","jobTitle":"Embedded Systems Engineer","email":"mailto:shadidalakib1604@gmail.com","url":"https://kibotheneko.github.io/","alumniOf":{"@type":"CollegeOrUniversity","name":"BRAC University"},"sameAs":["https://github.com/KiboTheNeko","https://www.linkedin.com/in/shadid-al-akib","https://grabcad.com/shadid.al.akib-2"]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><nav class="wrap" aria-label="Main">
+<a class="name" href="#main">Shadid Al Akib</a>
+<ul>
+<li><a href="#research">Research</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#pcb">PCB</a></li>
+<li><a href="#code">Open source</a></li>
+<li><a href="#cad">CAD</a></li>
+<li><a href="#experience">Experience</a></li>
+<li><a href="#recognition">Recognition</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav></header>
+
+<main id="main">
+<div class="wrap intro">
+<div>
+<h1>Shadid Al Akib</h1>
+<p class="lead">Electrical and electronic engineer. I design circuit boards and build embedded systems and robots, from simulation to working hardware.</p>
+<p class="body">I graduated with Distinction from BRAC University and work as an embedded systems engineer at Intelis Solution in Dhaka, on drones for port surveillance. My research covers hardware-aware neural network pruning for edge devices and quadruped robots.</p>
+<p class="body">My interests are robot locomotion, learning-based manipulation, edge AI, and on-device perception and navigation.</p>
+<div class="links">
+<a href="mailto:shadidalakib1604@gmail.com">Email</a>
+<a href="https://github.com/KiboTheNeko">GitHub</a>
+<a href="https://www.linkedin.com/in/shadid-al-akib">LinkedIn</a>
+<a href="https://grabcad.com/shadid.al.akib-2/models">GrabCAD</a>
+<a href="https://www.youtube.com/channel/UCiNWF73EP6k4eNPM72RBIgw">YouTube</a>
+</div>
+</div>
+<figure>
+<img src="img/portrait.webp" srcset="img/portrait-sm.webp 560w, img/portrait.webp 960w" sizes="(max-width:960px) 92vw, 440px" width="960" height="825" fetchpriority="high" alt="Shadid Al Akib in a high-visibility vest beside a drone dock on a rooftop, with port cranes behind">
+<figcaption>On site with the drone dock at Chittagong Port</figcaption>
+</figure>
+</div>
+
+<section class="sec" id="research"><div class="wrap">
+<div class="head"><h2>Research</h2></div>
+<div class="stack">
+<article class="paper">
+<h3>HAPIES: A Hardware-Aware Pruning Framework for Intelligent Edge Systems via Joint Constraint Optimization</h3>
+<p><strong>S. A. Akib</strong>, <a href="https://github.com/hfahim2210-cloud">F. Hasan</a>, Q. T. Nur, D. M. I. Hoque, T. Titirsha, T. Rahman</p>
+<p class="meta">IEEE Computer Society Annual Symposium on VLSI (ISVLSI), Kolkata, July 2026. First author.</p>
+<p class="sum">Removing channels from a neural network does not always make it faster, because edge processors handle channels in fixed-size blocks. HAPIES prunes each layer to a width that fills those blocks. For ResNet-56 on a Jetson Nano, it reached 88.3% accuracy at 5.84&nbsp;ms, against 87.1% at 6.28&nbsp;ms for the LAMP method.</p>
+<div class="links"><a href="https://github.com/KiboTheNeko/HAPEIES-optimizers">Results and supporting code</a></div>
+</article>
+<article class="paper">
+<h3>Design and Simulation of a Quadruped Robot with Validation for Inverse-Kinematic using Webots</h3>
+<p>S. Hossain, <strong>S. A. Akib</strong>, et al.</p>
+<p class="meta">5th IEEE International Conference on Robotics, Automation, Artificial-Intelligence and Internet-of-Things (RAAICON), Jashore, September 2026.</p>
+<p class="sum">The mechanical design, inverse-kinematics control and simulation of our final-year quadruped.</p>
+</article>
+<article class="paper">
+<h3>Quadruped tool use</h3>
+<p class="meta">Ongoing, since 2026</p>
+<p class="sum">Reinforcement learning for object manipulation and tool use, such as handling a wrench, extending locomotion towards manipulation.</p>
+</article>
+<figure class="media half">
+<img src="img/isvlsi.webp" width="1000" height="542" loading="lazy" alt="Four attendees standing in front of the ISVLSI 2026 banner">
+<figcaption>At ISVLSI 2026 in Kolkata</figcaption>
+</figure>
+</div>
+</div></section>
+
+<section class="sec" id="projects"><div class="wrap">
+<div class="head"><h2>Selected projects</h2><p>Team and solo work, from robots and field deployments to the tools behind them.</p></div>
+<div>
+<article class="project">
+<h3>Industrial surveillance quadruped</h3>
+<p class="meta">Final-year design project, BRAC University, September 2025 to June 2026. Team of four, with <a href="https://github.com/Seyam554">Tazwar Ahmed</a>. Named Semester Champion.</p>
+<div class="media two">
+<figure><img src="img/quadruped-team.webp" width="1000" height="750" loading="lazy" alt="The project team behind the assembled white quadruped robot"><figcaption>The team with the assembled robot</figcaption></figure>
+<figure><img src="img/quadruped-poster.webp" width="1000" height="750" loading="lazy" alt="The team holding the quadruped in front of their project poster"><figcaption>Presenting the project poster</figcaption></figure>
+</div>
+<div class="txt">
+<p>A 12-degree-of-freedom walking robot for industrial inspection. It trots and crawls at up to 1&nbsp;m/s and is designed for a 15&nbsp;kg payload.</p>
+<ul>
+<li>Inverse-kinematics gait control on an <span class="nb">ESP32-C6</span></li>
+<li>Closed-loop PWM servo control in C/C++</li>
+<li>Validated in Webots and NVIDIA Isaac Sim</li>
+</ul>
+</div>
+<figure class="inspector" data-model="quadruped" data-label="3D model of the quadruped robot">
+<div class="stage"><img src="img/3d-quadruped.webp" width="1200" height="750" loading="lazy" alt="3D model of the quadruped robot"><button type="button" class="load">Explore in 3D <small>0.4 MB</small></button></div>
+<div class="tools"></div>
+<div class="parts" role="group" aria-label="Parts"></div>
+<figcaption class="part-info" aria-live="polite">Drag to rotate, or choose a part to zoom in. Walk shows a trot gait solved with inverse kinematics on the robot’s own dimensions.</figcaption>
+</figure>
+<div class="links"><a href="https://grabcad.com/library/fydp-quadruped-1">CAD model</a></div>
+</article>
+
+<article class="project">
+<h3>URDF Studio</h3>
+<p class="meta">Solo project. Open source, with a FreeCAD add-on.</p>
+<figure class="media"><a class="zoom" href="img/urdf-studio.webp" data-title="URDF Studio"><img src="img/urdf-studio.webp" width="1280" height="720" loading="lazy" alt="URDF Studio with the quadruped loaded, its links and joints listed on the left and a warning about disconnected parts"></a><figcaption>My quadruped loaded in URDF Studio, which has found its disconnected parts</figcaption></figure>
+<div class="txt">
+<p>A desktop 3D editor for robot description files. CAD exporters often produce broken ones, and mine did: the quadruped’s file had duplicate joint names, 10 missing links and 9 disconnected parts. I wrote a tool that finds these faults and lets you fix them.</p>
+<ul>
+<li>Checks the robot’s structure, joint limits and inertia before export</li>
+<li>Exports to URDF, Xacro and Webots PROTO</li>
+<li>Tested against ROS tools and Webots</li>
+</ul>
+</div>
+<div class="links"><a href="https://github.com/KiboTheNeko/URDF-Studio">Code</a><a href="https://youtu.be/_9rV5eBuj7I">Video</a></div>
+</article>
+
+<article class="project">
+<h3>Drone monitoring at Chittagong Port</h3>
+<p class="meta">Chittagong Port Authority deployment, Intelis Solution, 2026. With <a href="https://promit7473.github.io/">Meraj Hossain Promit</a> and <a href="https://github.com/Electro121">Zuhayer Mahtab</a>.</p>
+<figure class="media">
+<video controls preload="none" playsinline poster="img/port-dock.webp" width="640" height="360" aria-label="Drone launching from its dock and flying over the port"><source src="video/port-dock.mp4" type="video/mp4"></video>
+<figcaption>Dock launch and patrol over the container yard.</figcaption>
+</figure>
+<div class="txt">
+<p>Automated aerial monitoring of a working container port. A DJI Dock 3 on a rooftop launches, recovers and charges a Matrice 4TD, with scheduled missions run through FlightHub 2 and visible and thermal cameras on board.</p>
+<div><h4>My work</h4>
+<ul>
+<li>Dock siting, airspace and endurance analysis</li>
+<li>Deployment, maintenance and troubleshooting</li>
+<li>GPS-denied navigation, validated in simulation with PX4, Gazebo, Isaac Sim and ROS 2</li>
+</ul></div>
+</div>
+<div class="links"><a href="https://promit7473.github.io/port/">Related: Promit’s 3D digital twin of the port</a></div>
+</article>
+
+<article class="project">
+<h3>ESP32 Multi-Transmitter</h3>
+<p class="meta">Solo project. Circuit, board, firmware and enclosure.</p>
+<div class="media two">
+<figure><img src="img/transmitter-breadboard.webp" width="1000" height="562" loading="lazy" alt="Transmitter circuit running on a breadboard with a lit display and status lights"><figcaption>The working prototype on a breadboard</figcaption></figure>
+<figure><img src="img/transmitter-board.webp" width="1000" height="562" loading="lazy" alt="3D render of the transmitter circuit board with two joysticks and a display"><figcaption>The carrier board, designed in KiCad</figcaption></figure>
+</div>
+<div class="txt">
+<p>A handheld remote control for robots and drones that switches between four radio links: Bluetooth LE, Wi-Fi with MQTT, ESP-NOW and nRF24L01+.</p>
+<ul>
+<li>Firmware for the transmitter and its matching receivers</li>
+<li>Live telemetry dashboard over MQTT</li>
+<li>Two-layer carrier board and a printable enclosure</li>
+</ul>
+</div>
+<div class="links"><a href="https://github.com/KiboTheNeko/esp32_multi-transmitter">Code and KiCad files</a><a href="https://youtu.be/3ma5YJTLYCo">Video</a><a href="https://grabcad.com/library/esp32-multi-transmitter-1">Enclosure CAD</a></div>
+</article>
+
+<article class="project">
+<h3>Autonomous R&amp;D quadcopter</h3>
+<p class="meta">Team project, Intelis Solution, 2026</p>
+<div class="media two">
+<figure><video controls preload="none" playsinline poster="img/drone-collision.webp" width="832" height="464" aria-label="Quadcopter holding its distance from a wall"><source src="video/drone-collision-prevention.mp4" type="video/mp4"></video>
+<figcaption>The pilot pushes forward and the drone holds its distance from the wall</figcaption></figure>
+<figure><img src="img/drone-bench.webp" width="848" height="480" loading="lazy" alt="Carbon-fibre quadcopter on a workbench with tools and wiring"><figcaption>Bench integration</figcaption></figure>
+</div>
+<div class="txt">
+<p>A custom quadcopter on an X500 carbon frame with a Pixhawk 6C running PX4. An ESP32 reads a spinning LiDAR and sends obstacle distances to the flight controller, which limits motion towards obstacles.</p>
+<div><h4>My work</h4>
+<ul>
+<li>CAD model of the complete drone</li>
+<li>Payload winch designed to lower small loads in flight</li>
+<li>Deployment, maintenance and troubleshooting</li>
+</ul></div>
+</div>
+<figure class="inspector" data-model="drone" data-label="3D model of the R&amp;D quadcopter">
+<div class="stage"><img src="img/3d-drone.webp" width="1200" height="750" loading="lazy" alt="3D model of the R&amp;D quadcopter"><button type="button" class="load">Explore in 3D <small>0.5 MB</small></button></div>
+<div class="tools"></div>
+<div class="parts" role="group" aria-label="Parts"></div>
+<figcaption class="part-info" aria-live="polite">Drag to rotate, or choose a part to zoom in and see what it does.</figcaption>
+</figure>
+<div class="links"><a href="https://grabcad.com/library/lji-x500-drone-1">Drone CAD</a><a href="https://grabcad.com/library/winch-for-77r-mgeared-motor-1">Winch CAD</a></div>
+</article>
+</div>
+</div></section>
+
+<section class="sec" id="pcb"><div class="wrap">
+<div class="head"><h2>PCB design</h2><p>Board designs, from schematic to Gerber files. Select one to enlarge it.</p></div>
+<div>
+<article class="project">
+<h3>ESP32 drone flight board</h3>
+<p class="meta">Solo hardware design in KiCad. The firmware is a fork of Circuit Digest’s ESP-Drone.</p>
+<div class="media two">
+<figure><a class="zoom" href="img/pcb-drone-front.webp" data-title="Drone flight board, front"><img src="img/pcb-drone-front.webp" width="1200" height="1200" loading="lazy" alt="Front of the X-shaped drone board, with the ESP32 module in the centre and motor mounts at the corners"></a><figcaption>Front: processor, sensors, power and USB</figcaption></figure>
+<figure><a class="zoom" href="img/pcb-drone-back.webp" data-title="Drone flight board, back"><img src="img/pcb-drone-back.webp" width="1200" height="1200" loading="lazy" alt="Back of the drone board, showing the routing and ground plane"></a><figcaption>Back: routing and ground plane</figcaption></figure>
+</div>
+<div class="txt">
+<p>A 58&nbsp;mm board that is also the drone’s frame, with the motors mounted at its corners. It has two layers, 83 footprints and 138 vias.</p>
+<ul>
+<li>ESP32-WROOM-32D with an MPU-6050 motion sensor</li>
+<li>USB-C and LiPo power, switched by a <span class="nb">P-channel</span> MOSFET</li>
+<li>Four MOSFET motor drivers with flyback diodes</li>
+<li>USB serial with automatic reset for programming</li>
+</ul>
+</div>
+<div class="links"><a href="https://github.com/KiboTheNeko/ESP-Drone-Standalone">KiCad files and Gerbers</a></div>
+</article>
+<div class="grid boards">
+<article class="card"><a class="zoom" href="img/pcb-camera.webp" data-title="Drone camera board, front and back"><img src="img/pcb-camera.webp" width="1200" height="675" loading="lazy" alt="Front and back of the square camera board"></a>
+<h3>Drone camera board</h3><p>A 43&nbsp;mm add-on that connects an ESP32-S3 camera module to the flight board over a serial link.</p>
+<div class="links"><a href="https://github.com/KiboTheNeko/ESP-Drone-Standalone/tree/main/camera_daughter">KiCad files</a></div></article>
+<article class="card"><a class="zoom" href="img/pcb-transmitter.webp" data-title="Transmitter carrier board, front and back"><img src="img/pcb-transmitter.webp" width="1200" height="675" loading="lazy" alt="Front and back of the transmitter board"></a>
+<h3>Transmitter carrier board</h3><p>168 × 134&nbsp;mm, two layers. Ground planes on both sides, clear areas under the antennas, and no errors in KiCad’s electrical or layout checks.</p>
+<div class="links"><a href="https://github.com/KiboTheNeko/esp32_multi-transmitter/tree/main/transmitter_esp32/KiCAD/Transmitter_KiCad">KiCad files</a></div></article>
+<article class="card"><a class="zoom" href="img/pcb-cyberdeck.webp" data-title="Raspberry Pi cyberdeck boards"><img src="img/pcb-cyberdeck.webp" width="1200" height="675" loading="lazy" alt="Four boards: a large hub, two four-button boards and a small shoulder-button board"></a>
+<h3>Raspberry Pi cyberdeck boards</h3><p>A hub that connects the Pi to controls, sensors, an analogue converter and a radio, plus separate boards for the buttons.</p></article>
+<article class="card"><a class="zoom" href="img/pcb-kiboy.webp" data-title="KiboyLite board"><img src="img/pcb-kiboy.webp" width="1200" height="675" loading="lazy" alt="3D render of the KiboyLite board with a display, Arduino Nano and buttons"></a>
+<h3>KiboyLite</h3><p>Handheld game console around an Arduino Nano, with two-stage power regulation, filtered buttons and 20 test points.</p>
+<div class="links"><a href="https://github.com/KiboTheNeko/KiboyLite">Code and KiCad files</a><a class="zoom" href="img/repo-kiboy.webp" data-title="KiboyLite prototype">Stripboard prototype</a></div></article>
+</div>
+<ul class="rows">
+<li><span>CanSat avionics</span><p>Led the design, testing and assembly of multi-layer boards in Autodesk Eagle for the BRACU Diganta team’s CanSat.</p></li>
+</ul>
+</div>
+</div></section>
+
+<section class="sec" id="code"><div class="wrap">
+<div class="head"><h2>Open source</h2><p>More solo projects from my <a href="https://github.com/KiboTheNeko">GitHub</a>.</p></div>
+<div>
+<div class="grid">
+<article class="card"><img src="img/repo-turtlebot.webp" width="800" height="450" loading="lazy" alt="TurtleBot3 in a simulated maze beside the map it built">
+<h3>TurtleBot3 LiDAR SLAM</h3><p>Autonomous exploration and mapping in ROS 2 Jazzy and Gazebo Harmonic. Saved maps are checked against the real arena size and came within 5&nbsp;cm in both test arenas.</p>
+<div class="links"><a href="https://github.com/KiboTheNeko/turtlebot3-2d-lidar-slam-navigation">Code</a><a href="https://www.youtube.com/watch?v=RiFVC3jF5-8">Video</a></div></article>
+<article class="card"><img src="img/repo-tractor.webp" width="800" height="450" loading="lazy" alt="Simulated tractor detecting weeds among crops">
+<h3>Weed-detecting tractor</h3><p>Webots simulation of a tractor that uses a MobileNetV3 classifier to find weeds and spray herbicide only where it is needed.</p>
+<div class="links"><a href="https://github.com/KiboTheNeko/Webots-Smart-Weed-detecting-tractor-for-selective-herbicide-dispensing">Code</a><a href="https://youtu.be/GySBZIrGHw0">Video</a></div></article>
+<article class="card"><img src="img/repo-trainer.webp" width="800" height="450" loading="lazy" alt="Labelled photo of the ESP32 trainer board with display, buttons and sensors">
+<h3>ESP32 trainer kit</h3><p>Teaching board for embedded systems and IoT with five menu-driven labs covering sensors, motor PWM, analogue output, Wi-Fi and ESP-NOW.</p>
+<div class="links"><a href="https://github.com/KiboTheNeko/esp32-trainer-kit">Code</a></div></article>
+<article class="card"><img src="img/repo-joystick.webp" width="800" height="450" loading="lazy" alt="ESP8266 board with a thumb joystick attached">
+<h3>ESP8266 wireless joystick</h3><p>Reads two analogue axes through the chip’s single ADC pin by powering them in turn, and sends them over Wi-Fi at 100&nbsp;Hz as a joystick or mouse.</p>
+<div class="links"><a href="https://github.com/KiboTheNeko/esp8266-joystick">Code</a></div></article>
+</div>
+<ul class="rows">
+<li><a href="https://github.com/KiboTheNeko/ESPBuddy-ESP32-C3-based-desktoy">ESPBuddy</a><p>ESP32-C3 desk robot that shows PC and AI usage stats and stops at desk edges. Firmware and simulation are done; the hardware build is next.</p></li>
+<li><a href="https://github.com/KiboTheNeko/LLM-Debate-Arena">LLM Debate Arena</a><p>Streamlit app in which two language models argue opposite sides of a question over several rounds.</p></li>
+<li><a href="https://github.com/KiboTheNeko/pic18f2550-arduino-programmer">PIC18F2550 programmer</a><p>Low-cost toolchain that programs a PIC microcontroller through an Arduino Uno.</p></li>
+<li><a href="https://github.com/KiboTheNeko/EspressoOS_Server_edition">EspressoOS Server Edition</a><p>Fork of Jorge G. Beltre’s EspressoOS, a Rust operating system for the ESP32-S3, intended for SMS hosting.</p></li>
+</ul>
+</div>
+</div></section>
+
+<section class="sec" id="cad"><div class="wrap">
+<div class="head"><h2>CAD</h2><p>Models to view and download on <a href="https://grabcad.com/shadid.al.akib-2/models">GrabCAD</a>.</p></div>
+<div>
+<div class="grid three">
+<article class="card"><img src="img/cad-quadruped.webp" width="800" height="600" loading="lazy" alt="Render of the quadruped robot standing"><h3><a href="https://grabcad.com/library/fydp-quadruped-1">Quadruped</a></h3><p>Final-year project robot, driven by RDS150 servos.</p></article>
+<article class="card"><img src="img/cad-vtol.webp" width="800" height="600" loading="lazy" alt="Render of a fixed-wing aircraft with four lift rotors"><h3><a href="https://grabcad.com/library/fixed-wing-vtol-3">Fixed-wing VTOL</a></h3><p>Modular airframe sized for a desktop 3D printer. In progress.</p></article>
+<article class="card"><img src="img/cad-x500.webp" width="800" height="600" loading="lazy" alt="Render of the X500 quadcopter with a LiDAR on top"><h3><a href="https://grabcad.com/library/lji-x500-drone-1">X500 drone</a></h3><p>The R&amp;D quadcopter with its electronics stack.</p></article>
+<article class="card"><img src="img/cad-winch.webp" width="800" height="600" loading="lazy" alt="Render of a motorised winch on a base plate"><h3><a href="https://grabcad.com/library/winch-for-77r-mgeared-motor-1">Drone winch</a></h3><p>Lowers small payloads using a geared DC motor.</p></article>
+<article class="card"><img src="img/cad-cyberdeck.webp" width="800" height="600" loading="lazy" alt="Render of a handheld computer case"><h3><a href="https://grabcad.com/library/a-basic-shell-for-the-raspberry-pi-5-1">Raspberry Pi 5 cyberdeck</a></h3><p>Handheld shell split into printable sections.</p></article>
+<article class="card"><img src="img/cad-transmitter.webp" width="800" height="600" loading="lazy" alt="Exploded view of the transmitter enclosure"><h3><a href="https://grabcad.com/library/esp32-multi-transmitter-1">Transmitter enclosure</a></h3><p>Case for the ESP32 Multi-Transmitter board.</p></article>
+</div>
+<ul class="rows">
+<li><a href="https://grabcad.com/library/eft6100-drone-frame-with-custom-platform-for-jetson-and-camera-mount-1">EFT6100 drone platform</a><p>Extra deck that carries a Jetson Orin Nano and a Siyi A8 mini camera.</p></li>
+<li><a href="https://grabcad.com/library/siyi-hm30-camera-mount-1">Siyi HM30 camera mount</a><p>Replacement mount for the camera supplied with the HM30 link.</p></li>
+<li><a href="https://grabcad.com/library/a-familiar-cute-orange-octopus-1">Orange octopus</a><p>A small 3D-printed gift.</p></li>
+</ul>
+</div>
+</div></section>
+
+<section class="sec" id="experience"><div class="wrap">
+<div class="head"><h2>Experience and education</h2></div>
+<div class="stack">
+<div class="job"><p class="meta">Jul 2026 to present</p><div><h3>Embedded Systems Engineer</h3><p class="org">Intelis Solution, Dhaka</p><p>AI-enabled surveillance and emergency-response drones, including the Chittagong Port deployment.</p></div></div>
+<div class="job"><p class="meta">Jan to Jun 2026</p><div><h3>Engineering Researcher (Intern)</h3><p class="org">Bangladesh Atomic Energy Commission, Dhaka</p><p>LiDAR SLAM on a TurtleBot3 Burger with ROS, for mapping and localisation in nuclear safety surveys.</p></div></div>
+<div class="job"><p class="meta">Jan 2026</p><div><h3>Industrial Attachment</h3><p class="org">Neural Semiconductor, Dhaka</p><p>RTL design, verification and analogue IC layout in Cadence.</p></div></div>
+<div class="job"><p class="meta">May 2025 to Jan 2026</p><div><h3>Executive, Electronics</h3><p class="org">BRACU Diganta, CanSat team</p><p>Led multi-layer PCB design in Eagle and integrated I2C and SPI sensors for the team’s CanSat.</p></div></div>
+<div class="job"><p class="meta">Jun 2024 to Jul 2025</p><div><h3>Research Fellow</h3><p class="org">BRAC University, supervised by Dr. Twisha Titirsha</p><p>Built the pruning framework published at ISVLSI 2026.</p></div></div>
+<div class="job"><p class="meta">2022 to 2026</p><div><h3>Senior Executive</h3><p class="org">BRAC University Electrical and Electronic Club</p><p>Led the soccerbot team, ran workshops and mentored students.</p></div></div>
+<div class="job"><p class="meta">Sep 2022 to Jun 2026</p><div><h3>B.Sc. in Electrical and Electronic Engineering</h3><p class="org">BRAC University, Dhaka</p><p>Graduated with Distinction. CGPA 3.61 out of 4.00.</p></div></div>
+<dl class="skills">
+<div><dt>Programming</dt><dd>C/C++, Python, Verilog, MATLAB</dd></div>
+<div><dt>Robotics</dt><dd>ROS 2, PX4, Gazebo, Webots, NVIDIA Isaac Sim</dd></div>
+<div><dt>Edge AI</dt><dd>PyTorch, TensorFlow, TinyML, pruning and quantisation</dd></div>
+<div><dt>Hardware</dt><dd>STM32, ESP32, Raspberry Pi, Jetson Nano, FPGAs, RTOS</dd></div>
+<div><dt>PCB design</dt><dd>KiCad, Altium Designer, Autodesk Eagle</dd></div>
+<div><dt>Design tools</dt><dd>Cadence, Vivado, Fusion 360</dd></div>
+<div><dt>Languages</dt><dd>Bengali (native), English (IELTS 7.5)</dd></div>
+</dl>
+</div>
+</div></section>
+
+<section class="sec" id="recognition"><div class="wrap">
+<div class="head"><h2>Recognition</h2></div>
+<div class="stack">
+<ul class="plain">
+<li><strong>Semester Champion</strong>, final-year design project, BRAC University, 2026</li>
+<li><strong>Special Recognition Award</strong>, BRAC University, 2026</li>
+<li><strong>Champion</strong>, project showcase, EWU National RoboFest, East West University, 2026</li>
+<li><strong>Dean’s List and Vice-Chancellor’s List</strong>, BRAC University</li>
+<li><strong>Semi-finalist of 56 teams</strong>, soccerbot, National Robotics Championship, 2025</li>
+<li><strong>Duke of Edinburgh’s International Award</strong>, Bronze, 2024</li>
+</ul>
+<div class="two">
+<figure class="media"><img src="img/special-recognition.webp" width="1000" height="594" loading="lazy" alt="Award recipients on stage under a Special Recognition Award banner"><figcaption>Special Recognition Award ceremony, BRAC University</figcaption></figure>
+<figure class="media"><img src="img/nrc.webp" width="1000" height="750" loading="lazy" style="aspect-ratio:1000/594;object-fit:cover" alt="Two team members holding their soccerbot at the National Robotics Championship"><figcaption>With the soccerbot at the National Robotics Championship</figcaption></figure>
+</div>
+<div>
+<h3 class="sub">Certificates</h3>
+<div class="certs">
+<a href="img/cert-isvlsi.webp"><img src="img/cert-isvlsi-sm.webp" width="360" height="255" loading="lazy" alt=""><span>ISVLSI 2026</span><small>Paper author</small></a>
+<a href="img/cert-duke.webp"><img src="img/cert-duke-sm.webp" width="360" height="255" loading="lazy" alt=""><span>Duke of Edinburgh’s Award</span><small>Bronze Standard, 2024</small></a>
+<a href="img/cert-rtl.webp"><img src="img/cert-rtl-sm.webp" width="360" height="255" loading="lazy" alt=""><span>RTL Design workshop</span><small>Completion, 2025</small></a>
+<a href="img/cert-esd.webp"><img src="img/cert-esd-sm.webp" width="360" height="255" loading="lazy" alt=""><span>Electrical System Design</span><small>30-day masterclass, 2024</small></a>
+<a href="img/cert-neural.webp"><img src="img/cert-neural-sm.webp" width="360" height="255" loading="lazy" alt=""><span>Neural Semiconductor</span><small>Industrial attachment, 2026</small></a>
+<a href="img/cert-robofest.webp"><img src="img/cert-robofest-sm.webp" width="360" height="255" loading="lazy" alt=""><span>EWU National RoboFest</span><small>Project showcase, 2026</small></a>
+<a href="img/cert-nrc.webp"><img src="img/cert-nrc-sm.webp" width="360" height="255" loading="lazy" alt=""><span>National Robotics Championship</span><small>Participation, 2025</small></a>
+<a href="img/cert-robocarnival.webp"><img src="img/cert-robocarnival-sm.webp" width="360" height="255" loading="lazy" alt=""><span>Robo Carnival, BUET</span><small>Project showcase, 2024</small></a>
+<a href="img/cert-traction.webp"><img src="img/cert-traction-sm.webp" width="360" height="255" loading="lazy" alt=""><span>Traction RoboStrikers</span><small>Participation</small></a>
+<a href="img/cert-spectra.webp"><img src="img/cert-spectra-sm.webp" width="360" height="255" loading="lazy" alt=""><span>Spectra 3.0, BUEEC</span><small>Participation</small></a>
+<a href="img/cert-future.webp"><img src="img/cert-future-sm.webp" width="360" height="255" loading="lazy" alt=""><span>Future of Robotics Careers</span><small>Seminar, 2025</small></a>
+<a href="img/cert-volunteer.webp"><img src="img/cert-volunteer-sm.webp" width="360" height="255" loading="lazy" alt=""><span>BSRM School of Engineering</span><small>Volunteer, 2025</small></a>
+</div>
+</div>
+</div>
+</div></section>
+
+<section class="sec" id="contact"><div class="wrap">
+<div class="head"><h2>Contact</h2></div>
+<div>
+<a class="mail" href="mailto:shadidalakib1604@gmail.com">shadidalakib1604@gmail.com</a>
+<p class="meta" style="margin-top:8px">Dhaka, Bangladesh</p>
+<div class="links">
+<a href="https://www.linkedin.com/in/shadid-al-akib">LinkedIn</a>
+<a href="https://github.com/KiboTheNeko">GitHub</a>
+<a href="https://grabcad.com/shadid.al.akib-2/models">GrabCAD</a>
+<a href="https://www.youtube.com/channel/UCiNWF73EP6k4eNPM72RBIgw">YouTube</a>
+</div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Shadid Al Akib</div></footer>
+<dialog aria-label="Certificate"><form method="dialog"><p></p><button>Close</button></form><img alt=""></dialog>
+</body>
+</html>
