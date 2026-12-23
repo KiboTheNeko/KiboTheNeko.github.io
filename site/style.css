@@ -87,6 +87,9 @@ h3{font-size:1.125rem}
 .sub{font-size:1.0625rem;margin-bottom:16px}
 .mail{font-size:clamp(1.125rem,3.6vw,1.75rem);font-weight:600;letter-spacing:-.015em;overflow-wrap:anywhere}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:.875rem;color:var(--muted)}
+footer{overflow-x:clip}   /* the globe draws slightly past its box */
+footer .wrap{display:flex;justify-content:space-between;gap:24px}
+.globe{width:140px;min-height:150px}   /* the visitor globe fills this box */
 
 button{font:inherit;color:inherit;cursor:pointer}
 .inspector{margin-top:28px}
